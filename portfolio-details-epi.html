@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Detector de EPIs, de volta em 2026 · Pedro Martinelli</title>
+<meta name="description" content="Retomei o detector de equipamentos de proteção da equipe e o transformei numa demonstração ao vivo, depois integrada à análise de postura na mesma câmera.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,500..800&family=Source+Sans+3:wght@400;600&display=swap">
+<link rel="stylesheet" href="assets/vendor/bootstrap/css/bootstrap.min.css">
+<link rel="stylesheet" href="assets/vendor/bootstrap-icons/bootstrap-icons.css">
+<link rel="stylesheet" href="assets/css/main.css">
+<link rel="stylesheet" href="assets/css/portfolio.css">
+</head>
+<body>
+<button class="menu" aria-controls="header" aria-expanded="false"><i class="bi bi-list"></i> Menu</button>
+<header id="header" class="header dark-background">
+  <div class="identity"><img class="avatar" src="assets/img/perfil.jpg" alt="Pedro Martinelli"><a class="sitename" href="index.html">Pedro Martinelli</a><div class="social"><a href="https://www.linkedin.com/in/pedro-martinelli-b88034266/" aria-label="linkedin"><i class="bi bi-linkedin"></i></a><a href="https://github.com/pedromartinelli" aria-label="github"><i class="bi bi-github"></i></a><a href="https://lattes.cnpq.br/5718154988688587" aria-label="lattes"><i class="bi bi-mortarboard"></i></a></div>
+    <a class="lang" href="en/portfolio-details-epi.html">English</a></div>
+  <nav class="navmenu"><ul><li><a href="index.html#hero"><i class="bi bi-house navicon" aria-hidden="true"></i>Início</a></li><li><a href="index.html#about"><i class="bi bi-person navicon" aria-hidden="true"></i>Sobre</a></li><li><a href="index.html#resultados"><i class="bi bi-graph-up navicon" aria-hidden="true"></i>Resultados</a></li><li><a href="index.html#skills"><i class="bi bi-tools navicon" aria-hidden="true"></i>Competências</a></li><li><a href="index.html#resume"><i class="bi bi-signpost-split navicon" aria-hidden="true"></i>Trajetória</a></li><li><a href="index.html#producao"><i class="bi bi-journal-text navicon" aria-hidden="true"></i>Produção técnica</a></li><li><a href="index.html#portfolio"><i class="bi bi-grid navicon" aria-hidden="true"></i>Projetos</a></li><li><a href="index.html#contato"><i class="bi bi-envelope navicon" aria-hidden="true"></i>Contato</a></li></ul></nav>
+</header>
+<main class="main">
+<section class="detail-head dark-background"><div class="container">
+<a class="back" href="index.html#portfolio"><i class="bi bi-arrow-left"></i> Todos os projetos</a>
+<div class="dh-grid"><div><span class="cat">Visão computacional</span><h1>Detector de EPIs, de volta em 2026</h1><p class="lede">Retomei o detector de equipamentos de proteção da equipe e o transformei numa demonstração ao vivo, depois integrada à análise de postura na mesma câmera.</p></div>
+<dl class="info"><div><dt>Setor</dt><dd>Segurança do trabalho na indústria</dd></div><div><dt>Período</dt><dd>out. a dez. de 2026 (detector da equipe de 2023–2024)</dd></div><div><dt>Meu papel</dt><dd>Retomada do detector, demonstração de stand e integração com a postura</dd></div><div><dt>Ferramentas</dt><dd><ul class="chips"><li>YOLOv8</li><li>PyTorch</li><li>OpenVINO</li><li>ByteTrack</li><li>RTMPose</li><li>FastAPI</li><li>WebSocket</li></ul></dd></div></dl></div></div></section>
+<section class="section gallery-sec"><div class="container"><div class="gallery g2"><figure class="lead"><a href="assets/img/projetos/epi-campo.jpg"><img src="assets/img/projetos/epi-campo.jpg" alt="Teste de campo da equipe, em 2024: capacete, mãos e botas detectados (rostos borrados para o portfólio)." loading="lazy"></a><figcaption>Teste de campo da equipe, em 2024: capacete, mãos e botas detectados (rostos borrados para o portfólio).</figcaption></figure><figure class=""><a href="assets/img/projetos/epi-pr.jpg"><img src="assets/img/projetos/epi-pr.jpg" alt="Curva precisão × revocação do modelo da equipe; a linha azul é a média (0,907)." loading="lazy"></a><figcaption>Curva precisão × revocação do modelo da equipe; a linha azul é a média (0,907).</figcaption></figure></div></div></section>
+<section class="section detail-body"><div class="container"><article class="prose"><h2>Ponto de partida</h2><p>O detector foi desenvolvido pela equipe em 2023–2024: um YOLOv8 treinado com 1.432 imagens de pessoas com e sem capacete, óculos, protetor auricular, máscara, luvas e botas, com mAP de 0,907 (IoU 0,5). Em 2026 o código estava espalhado entre versões e um arquivo compactado.</p><h2>O que eu fiz</h2><p>Recuperei a versão mais avançada, com 9 classes, e montei uma demonstração de stand: várias pessoas rastreadas, alerta depois de 3 s sem EPI e um painel do dia com os rostos anonimizados. Com GPU NVIDIA o modelo leva cerca de 8 ms por quadro; sem ela, roda em OpenVINO na CPU. Como a webcam do WSL não aparece no Linux, a câmera é lida no Windows e servida por HTTP.</p><p>Depois juntei o detector à Postura Segura na mesma câmera: o YOLO de EPIs já encontra as pessoas e a pose roda direto nas caixas dele, sem um segundo detector. Levar a pose para a GPU e processar todas as pessoas de uma vez fez o sistema subir de 6,6 para 11,7 quadros por segundo com 2 a 3 pessoas, num notebook com RTX PRO 2000.</p></article>
+<nav class="pager"><a href="portfolio-details-postura.html"><span>Anterior</span>Triagem de exposição postural</a>
+<a class="next" href="portfolio-details-licencas.html"><span>Próximo</span>Pose e marcha com licença livre</a></nav></div></section>
+</main>
+<footer id="footer" class="footer"><span>Pedro Martinelli · portfólio técnico</span><small>Layout baseado no iPortfolio, da BootstrapMade</small></footer>
+<script src="assets/site.js"></script>
+</body>
+</html>

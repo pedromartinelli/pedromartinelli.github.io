@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PPE detector, back in 2026 · Pedro Martinelli</title>
+<meta name="description" content="I brought back the team&#x27;s personal protective equipment detector and turned it into a live demo, later combined with posture analysis on the same camera.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,500..800&family=Source+Sans+3:wght@400;600&display=swap">
+<link rel="stylesheet" href="../assets/vendor/bootstrap/css/bootstrap.min.css">
+<link rel="stylesheet" href="../assets/vendor/bootstrap-icons/bootstrap-icons.css">
+<link rel="stylesheet" href="../assets/css/main.css">
+<link rel="stylesheet" href="../assets/css/portfolio.css">
+</head>
+<body>
+<button class="menu" aria-controls="header" aria-expanded="false"><i class="bi bi-list"></i> Menu</button>
+<header id="header" class="header dark-background">
+  <div class="identity"><img class="avatar" src="../assets/img/perfil.jpg" alt="Pedro Martinelli"><a class="sitename" href="index.html">Pedro Martinelli</a><div class="social"><a href="https://www.linkedin.com/in/pedro-martinelli-b88034266/" aria-label="linkedin"><i class="bi bi-linkedin"></i></a><a href="https://github.com/pedromartinelli" aria-label="github"><i class="bi bi-github"></i></a><a href="https://lattes.cnpq.br/5718154988688587" aria-label="lattes"><i class="bi bi-mortarboard"></i></a></div>
+    <a class="lang" href="../portfolio-details-epi.html">Português</a></div>
+  <nav class="navmenu"><ul><li><a href="index.html#hero"><i class="bi bi-house navicon" aria-hidden="true"></i>Home</a></li><li><a href="index.html#about"><i class="bi bi-person navicon" aria-hidden="true"></i>About</a></li><li><a href="index.html#resultados"><i class="bi bi-graph-up navicon" aria-hidden="true"></i>Results</a></li><li><a href="index.html#skills"><i class="bi bi-tools navicon" aria-hidden="true"></i>Skills</a></li><li><a href="index.html#resume"><i class="bi bi-signpost-split navicon" aria-hidden="true"></i>Track record</a></li><li><a href="index.html#producao"><i class="bi bi-journal-text navicon" aria-hidden="true"></i>Technical work</a></li><li><a href="index.html#portfolio"><i class="bi bi-grid navicon" aria-hidden="true"></i>Projects</a></li><li><a href="index.html#contato"><i class="bi bi-envelope navicon" aria-hidden="true"></i>Contact</a></li></ul></nav>
+</header>
+<main class="main">
+<section class="detail-head dark-background"><div class="container">
+<a class="back" href="index.html#portfolio"><i class="bi bi-arrow-left"></i> All projects</a>
+<div class="dh-grid"><div><span class="cat">Computer vision</span><h1>PPE detector, back in 2026</h1><p class="lede">I brought back the team's personal protective equipment detector and turned it into a live demo, later combined with posture analysis on the same camera.</p></div>
+<dl class="info"><div><dt>Sector</dt><dd>Occupational safety in industry</dd></div><div><dt>Period</dt><dd>Oct to Dec 2026 (team detector from 2023–2024)</dd></div><div><dt>My role</dt><dd>Detector revival, trade-show demo and integration with posture</dd></div><div><dt>Tools</dt><dd><ul class="chips"><li>YOLOv8</li><li>PyTorch</li><li>OpenVINO</li><li>ByteTrack</li><li>RTMPose</li><li>FastAPI</li><li>WebSocket</li></ul></dd></div></dl></div></div></section>
+<section class="section gallery-sec"><div class="container"><div class="gallery g2"><figure class="lead"><a href="../assets/img/projetos/epi-campo.jpg"><img src="../assets/img/projetos/epi-campo.jpg" alt="Team field test in 2024: helmet, hands and boots detected (faces blurred for this portfolio)." loading="lazy"></a><figcaption>Team field test in 2024: helmet, hands and boots detected (faces blurred for this portfolio).</figcaption></figure><figure class=""><a href="../assets/img/projetos/epi-pr.jpg"><img src="../assets/img/projetos/epi-pr.jpg" alt="Precision-recall curve of the team&#x27;s model; the blue line is the mean (0.907)." loading="lazy"></a><figcaption>Precision-recall curve of the team's model; the blue line is the mean (0.907).</figcaption></figure></div></div></section>
+<section class="section detail-body"><div class="container"><article class="prose"><h2>Starting point</h2><p>The detector was built by the team in 2023–2024: a YOLOv8 trained on 1,432 images of people with and without helmet, glasses, ear muffs, mask, gloves and boots, with an mAP of 0.907 (IoU 0.5). By 2026 the code was scattered across versions and an archive.</p><h2>What I did</h2><p>I recovered the most advanced version, with 9 classes, and built a trade-show demo: several people tracked, an alert after 3 s without PPE and a daily dashboard with anonymised faces. With an NVIDIA GPU the model takes about 8 ms per frame; without one it runs on OpenVINO on the CPU. Since the webcam is not visible inside WSL, the camera is read on Windows and served over HTTP.</p><p>Then I combined the detector with Postura Segura on one camera: the PPE YOLO already finds the people, and pose runs straight on its boxes, with no second detector. Moving pose to the GPU and processing everyone in one batch took the system from 6.6 to 11.7 frames per second with 2 to 3 people, on a laptop with an RTX PRO 2000.</p></article>
+<nav class="pager"><a href="portfolio-details-postura.html"><span>Previous</span>Postural exposure screening</a>
+<a class="next" href="portfolio-details-licencas.html"><span>Next</span>Pose and gait with free licenses</a></nav></div></section>
+</main>
+<footer id="footer" class="footer"><span>Pedro Martinelli · technical portfolio</span><small>Layout based on iPortfolio by BootstrapMade</small></footer>
+<script src="../assets/site.js"></script>
+</body>
+</html>
