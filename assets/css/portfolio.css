@@ -62,7 +62,7 @@ h3.sub { font-size: 1.05rem; color: var(--muted); font-weight: 650; margin: 36px
 /* topo */
 .hero { background: #112e29; min-height: min(86vh, 760px); isolation: isolate; overflow: hidden; display: flex; align-items: center; padding: 72px clamp(20px, 5vw, 88px); }
 .hero:before { display: none; }
-.landscape { position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, #112e29 8%, rgba(17, 46, 41, 0.82) 36%, rgba(17, 46, 41, 0) 80%), url(../terrain.svg) right center / auto 100% no-repeat; }
+.landscape { position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgba(17, 46, 41, 0.92) 0%, rgba(17, 46, 41, 0.7) 32%, rgba(17, 46, 41, 0.2) 68%, rgba(17, 46, 41, 0) 100%), url(../terrain-full.svg) center / cover no-repeat; }
 .hero-copy { max-width: 640px; }
 .hero h1 { font-size: clamp(3.4rem, 7.4vw, 6.6rem); font-weight: 800; line-height: 0.95; letter-spacing: -0.04em; color: #fafcf3; margin: 0 0 22px; font-variation-settings: "wdth" 80; }
 .hero .role { font: 650 clamp(1.15rem, 1.9vw, 1.4rem)/1.35 var(--display); font-variation-settings: "wdth" 92; color: var(--lime); margin-bottom: 14px; }
